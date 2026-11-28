@@ -14,18 +14,18 @@ namespace extOSC.Editor
 
 		static OSCHierarchyIcon()
 		{
-			EditorApplication.hierarchyWindowItemOnGUI += DrawHierarchyIcon;
+			EditorApplication.hierarchyWindowItemByEntityIdOnGUI += DrawHierarchyIcon;
 		}
 
 		#endregion
 
 		#region Private Methods
 
-		private static void DrawHierarchyIcon(int instanceId, Rect selectionRect)
+		private static void DrawHierarchyIcon(EntityId entityId, Rect selectionRect)
 		{
 			if (OSCEditorTextures.IronWall == null) return;
 
-			var gameObject = EditorUtility.InstanceIDToObject(instanceId) as GameObject;
+			var gameObject = EditorUtility.EntityIdToObject(entityId) as GameObject;
 			if (gameObject == null) return;
 
 			var oscBase = gameObject.GetComponent<OSCBase>();
