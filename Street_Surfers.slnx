@@ -1,0 +1,8 @@
+﻿<Solution>
+  <Project Path="extOSC.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Unity.PlayerPrefsEditor.Editor.csproj" />
+  <Project Path="extOSC.Editor.csproj" />
+  <Project Path="Assembly-CSharp-firstpass.csproj" />
+  <Project Path="Unity.PlayerPrefsEditor.EditorResources.csproj" />
+</Solution>
