@@ -8,6 +8,10 @@ public class MuseGameController : MonoBehaviour
     [Header("Current Muse Data")]
     public int HeadMovementCommand = 0;
     public int JawClenchState = 0;
+
+    [Range(0f, 1f)]
+    public float FocusLevel = 0f;
+
     void Start()
     {
         if (!Receiver)
@@ -17,8 +21,9 @@ public class MuseGameController : MonoBehaviour
         }
 
         Receiver.Bind("/game/head_movement", OnReceiveHeadMovement);
-
         Receiver.Bind("/game/jaw_clench", OnReceiveJawClench);
+        Receiver.Bind("/game/focus", OnReceiveFocus);
+        Receiver.Bind("/game/focus_boost", OnReceiveFocusBoost);
     }
 
     private void OnReceiveHeadMovement(OSCMessage message)
@@ -57,8 +62,27 @@ public class MuseGameController : MonoBehaviour
                 {
                     MissionManager.Instance.TriggerDropdownBCI();
                 }
+            }
+        }
+    }
 
-                // CarController.Instance.StartSpeedBoost();
+    private void OnReceiveFocus(OSCMessage message)
+    {
+        if (message.ToFloat(out float value))
+        {
+            FocusLevel = value;
+        }
+    }
+
+    private void OnReceiveFocusBoost(OSCMessage message)
+    {
+        if (message.ToInt(out int value) && value == 1)
+        {
+            Debug.Log("Skupienie osiągnięte — odpalam Speed Boost!");
+
+            if (CarController.Instance != null)
+            {
+                CarController.Instance.StartSpeedBoost();
             }
         }
     }
